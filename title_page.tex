@@ -1,0 +1,53 @@
+% Cover-page include for gmagaox_stroke_specs.tex.
+% Requires graphicx, tikz (with the calc library), eso-pic, array, xcolor,
+% and helvet. Set \title{...} in the main document, then call
+% \GMagAOXTitlePage after \begin{document}.
+\makeatletter
+\newcommand{\GMagAOXTitleAsset}[1]{title_page/title_page_assets/#1}
+\providecommand{\GMagAOXDocumentNumber}{xxxx}
+\providecommand{\GMagAOXRevision}{x}
+\newcommand{\GMagAOXRunningHeader}{%
+  \begin{tikzpicture}[baseline=(header-title.base)]
+    \node[anchor=south west,inner sep=0pt] (header-logo) at (0,0)
+      {\includegraphics[width=.70in]{\GMagAOXTitleAsset{gmagaox.png}}};
+    \node (header-title) [anchor=west,text=blue!65!black,font=\sffamily\bfseries\scriptsize]
+      at ($(header-logo.east)+(0.05in,-0.03in)$) {\@title};
+  \end{tikzpicture}%
+}
+\newcommand{\GMagAOXTitlePage}{%
+  \thispagestyle{empty}%
+  \AddToShipoutPictureBG*{%
+    \begin{tikzpicture}[remember picture,overlay]
+      % The background and logos are the original images embedded in the DOCX.
+      \node[anchor=north west,inner sep=0pt] at (current page.north west)
+        {\includegraphics[width=\paperwidth,height=\paperheight]{\GMagAOXTitleAsset{background.jpeg}}};
+
+      \node[anchor=west,inner sep=0pt] at ($(current page.north west)+(1.99in,-3.48in)$)
+        {\includegraphics[width=2.20in]{\GMagAOXTitleAsset{gmagaox.png}}};
+      \node[anchor=west,text=white,align=left,text width=3.00in,inner sep=0pt,
+        font=\sffamily\fontsize{20}{24}\selectfont]
+        at ($(current page.north west)+(4.31in,-3.36in)$)
+        {{\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\@title}};
+
+      \node[anchor=north,inner sep=0pt,font=\sffamily] at ($(current page.north)+(0in,-5.66in)$) {\begingroup
+        \renewcommand{\arraystretch}{2.10}\setlength{\tabcolsep}{5pt}
+        \fontsize{10}{12}\selectfont
+        \begin{tabular}{|>{\raggedright\arraybackslash}p{2.85in}|>{\raggedright\arraybackslash}p{1.16in}|}\hline
+          \textbf{Document ID:} GMAGX-DOC-\GMagAOXDocumentNumber & \textbf{Revision:} Rev. \GMagAOXRevision \\\hline
+          \textbf{Date:} 09/17/2026 & \textbf{Status:} Draft \\\hline
+          \multicolumn{2}{|l|}{\textbf{Author(s):} Jared R. Males} \\\hline
+        \end{tabular}\endgroup};
+
+      \node[anchor=north west,inner sep=0pt] at ($(current page.north west)+(1.40in,-9.38in)$)
+        {\includegraphics[width=3.14in]{\GMagAOXTitleAsset{arizona_space_institute.png}}};
+      \node[anchor=north west,inner sep=0pt] at ($(current page.north west)+(1.40in,-10.15in)$)
+        {\includegraphics[width=3.33in]{\GMagAOXTitleAsset{astronomy_steward.png}}};
+      \node[anchor=north west,inner sep=0pt] at ($(current page.north west)+(4.81in,-9.40in)$)
+        {\includegraphics[width=1.61in]{\GMagAOXTitleAsset{caao.png}}};
+      \node[anchor=north west,inner sep=0pt] at ($(current page.north west)+(5.05in,-10.08in)$)
+        {\includegraphics[width=1.24in]{\GMagAOXTitleAsset{xwcl.png}}};
+    \end{tikzpicture}%
+  }%
+  \null\clearpage
+}
+\makeatother
